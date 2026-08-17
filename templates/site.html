@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylesite.css') }}"><body>
+    <div class="body-fiber" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+        <div class="brand">
+        <div class="logo">House Automation</div>
+        <div><div class="site-title">House Automation</div><div class="small-muted">Automação Residencial</div></div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Início</a>
+        <a href="quem-somos.html">Sensores</a>
+        <a href="planos.html" class="active">Lâmpadas</a> 
+        <a href="feedbacks.html">Feedbacks</a>
+        <a href="contato.html">Contato / Suporte</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+  <section class="lamp-section">
+    <h2 class="lamp-title">Controle da Lâmpada</h2>
+
+    <button type="button" class="lamp-btn" id="lampBtn" aria-pressed="false" aria-label="Alternar lâmpada">
+      <svg class="lamp-svg" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+        <!-- brilho (só aparece quando acesa) -->
+        <circle class="lamp-glow" cx="50" cy="50" r="45"></circle>
+
+        <!-- corpo da lâmpada -->
+        <path class="lamp-bulb" d="M50 10
+                 a35 35 0 1 1 -20 63
+                 c-3 3 -5 8 -5 13
+                 h50
+                 c0 -5 -2 -10 -5 -13
+                 a35 35 0 0 1 -20 -63 z" />
+
+        <!-- rosca -->
+        <rect class="lamp-base" x="35" y="86" width="30" height="8" rx="2"></rect>
+        <rect class="lamp-base" x="37" y="96" width="26" height="8" rx="2"></rect>
+        <rect class="lamp-base" x="39" y="106" width="22" height="10" rx="3"></rect>
+      </svg>
+    </button>
+
+    <p class="lamp-status" id="lampStatus">Lâmpada <strong>apagada</strong></p>
+  </section>
+</main>
+<script>
+  const lampBtn = document.getElementById('lampBtn');
+  const lampStatus = document.getElementById('lampStatus');
+
+  lampBtn.addEventListener('click', () => {
+    const isOn = lampBtn.classList.toggle('on');
+    lampBtn.setAttribute('aria-pressed', isOn);
+    lampStatus.innerHTML = `Lâmpada <strong>${isOn ? 'acesa' : 'apagada'}</strong>`;
+
+    // Aqui entra a chamada pro backend Flask, que vai mandar o comando pro Raspberry Pi
+    fetch('/api/lampada', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ estado: isOn ? 'ligada' : 'desligada' })
+    })
+    .catch(err => console.error('Erro ao enviar comando:', err));
+  });
+</script>
+</body>
+</html>

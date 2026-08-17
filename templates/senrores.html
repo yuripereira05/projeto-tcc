@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Planos — GatuNet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="body-fiber" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">Gatu</div>
+        <div><div class="site-title">GatuNet</div><div class="small-muted">Internet Fibra Óptica</div></div>
+      </div>
+      <button id="toggle-theme" class="btn btn-outline" style="margin-left:10px;">🌙</button>
+
+      <nav class="main-nav">
+        <a href="index.html">Início</a>
+        <a href="quem-somos.html">Quem somos</a>
+        <a href="planos.html" class="active">Planos</a>
+        <a href="feedbacks.html">Feedbacks</a>
+        <a href="contato.html">Contato / Suporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>Planos e Preços</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Plano Básico</h3>
+          <div class="price">100 Mbps</div>
+          <p class="small-muted">R$ 79,90 / mês — ideal para uso leve, redes sociais e navegação.</p>
+          <p class="small-muted" style="margin-top:8px"><strong>Inclui:</strong> Roteador básico, suporte 24/7.</p>
+        </div>
+
+        <div class="card">
+          <h3>Plano Avançado</h3>
+          <div class="price">300 Mbps</div>
+          <p class="small-muted">R$ 119,90 / mês — streaming em várias telas e home office.</p>
+          <p class="small-muted" style="margin-top:8px"><strong>Inclui:</strong> Roteador dual-band, prioridade no suporte.</p>
+        </div>
+
+        <div class="card">
+          <h3>Plano Ultra</h3>
+          <div class="price">600 Mbps</div>
+          <p class="small-muted">R$ 159,90 / mês — gamers, streamers e alta demanda.</p>
+          <p class="small-muted" style="margin-top:8px"><strong>Inclui:</strong> Roteador premium, atendimento prioritário.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;" class="center small-muted">
+        Valores e disponibilidade podem variar por região.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2025 GatuNet — Todos os direitos reservados.</p>
+      <p class="small-muted">Dúvidas sobre planos? <a href="feedbacks.html">Feedbacks</a>
+        <a href="contato.html" style="color:var(--accent);text-decoration:none">Fale conosco</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('toggle-theme');
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    document.body.classList.toggle('light-mode', currentTheme === 'light');
+    btn.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const theme = document.body.classList.contains('light-mode') ? 'light' : 'dark';
+      localStorage.setItem('theme', theme);
+      btn.textContent = theme === 'light' ? '🌙' : '☀️';
+    });
+  </script>
+
+</body>
+</html>

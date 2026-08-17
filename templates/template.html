@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"></head>
+<body>
+    <div class="telalogin"> 
+        <h1 align="center">Faça seu login</h1>  
+            <form action="/login" id="login" method="post"> 
+            <input type="text" name="Login" id="Login" required placeholder="Login">
+            <br><br>
+            <input type="password"  name="Senha" id="Senha" required placeholder="Senha">
+            <br><br>
+            <button>Enviar</button>
+        </form>
+</div>
+
+
+
+
+  <!-- <div class="login-box">
+       <h2 align="center">Login</h2>
+        <form action="#" method="POST">
+        <div align="center" class="input-group">
+        <label align="center" for="email">Usuário</label>
+        <input align="center" type="usuario" id="usuario" name="usuario" placeholder="Digite seu usuário" required>
+    </div>
+    <div align="center" class="input-group">
+        <label align="center" for="senha">Senha</label>
+        <input align="center" type="senha" id="senha" name="senha" placeholder="Digite sua senha" required> 
+    </div> -->
+</body>
+</html> 
