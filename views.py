@@ -6,9 +6,9 @@ from flask import Flask, redirect, request
 def homepage():
     return render_template("site.html")
 
-@app.route("/telainicial")
-def pagi():
-    return render_template("site.html")
+# @app.route("/telainicial")
+# def pagi():
+#     return render_template("site.html")
 
 
 # @app.route("/template")
